@@ -1,0 +1,236 @@
+import type { Book, Recommendation, UserProfile, FeedActivity } from "./types"
+
+export const mockBooks: Book[] = [
+  {
+    id: "1",
+    title: "L'Étranger",
+    author: "Albert Camus",
+    cover: "/l-.jpg",
+    summary:
+      "Meursault, un employé de bureau algérois, apprend la mort de sa mère. Il assiste à l'enterrement sans montrer d'émotion apparente. Peu après, il tue un Arabe sur une plage, presque par hasard, sous le soleil accablant. Le procès qui suit révèle moins un criminel qu'un homme qui refuse de jouer le jeu social.",
+    genres: ["Classique", "Philosophie", "Roman"],
+    year: 1942,
+    rating: 4.2,
+    ratingsCount: 2847,
+  },
+  {
+    id: "2",
+    title: "Le Petit Prince",
+    author: "Antoine de Saint-Exupéry",
+    cover: "/le-petit-prince-book-cover-illustration-stars.jpg",
+    summary:
+      "Un pilote, forcé d'atterrir dans le désert du Sahara, rencontre un petit garçon venu d'une autre planète. Ce conte philosophique explore les thèmes de l'amitié, de l'amour et de la perte à travers les yeux innocents d'un enfant.",
+    genres: ["Conte", "Philosophie", "Jeunesse"],
+    year: 1943,
+    rating: 4.8,
+    ratingsCount: 5621,
+  },
+  {
+    id: "3",
+    title: "Germinal",
+    author: "Émile Zola",
+    cover: "/germinal-book-cover-coal-mine-industrial.jpg",
+    summary:
+      "Étienne Lantier, un chômeur, arrive dans le Nord de la France et trouve du travail dans les mines. Il découvre les conditions terribles des mineurs et devient le leader d'une grève qui va bouleverser la région.",
+    genres: ["Classique", "Social", "Naturalisme"],
+    year: 1885,
+    rating: 4.1,
+    ratingsCount: 1893,
+  },
+  {
+    id: "4",
+    title: "Madame Bovary",
+    author: "Gustave Flaubert",
+    cover: "/madame-bovary-book-cover-romantic-19th-century.jpg",
+    summary:
+      "Emma Bovary, épouse d'un médecin de campagne, s'ennuie dans sa vie provinciale. Elle cherche à échapper à la monotonie par des aventures romantiques et des dépenses extravagantes, ce qui la mène à sa perte.",
+    genres: ["Classique", "Romance", "Drame"],
+    year: 1857,
+    rating: 4.0,
+    ratingsCount: 2156,
+  },
+  {
+    id: "5",
+    title: "Les Misérables",
+    author: "Victor Hugo",
+    cover: "/les-mis-rables-book-cover-french-revolution.jpg",
+    summary:
+      "Jean Valjean, un ancien forçat, tente de se racheter dans la France du XIXe siècle. Son parcours croise celui de nombreux personnages, de l'inspecteur Javert à la jeune Cosette.",
+    genres: ["Classique", "Historique", "Drame"],
+    year: 1862,
+    rating: 4.5,
+    ratingsCount: 3421,
+  },
+  {
+    id: "6",
+    title: "La Peste",
+    author: "Albert Camus",
+    cover: "/la-peste-book-cover-epidemic-city.jpg",
+    summary:
+      "La ville d'Oran est frappée par une épidémie de peste. Le docteur Rieux et ses compagnons luttent contre le fléau, révélant la solidarité et la résistance humaines face à l'absurde.",
+    genres: ["Classique", "Philosophie", "Drame"],
+    year: 1947,
+    rating: 4.3,
+    ratingsCount: 2234,
+  },
+  {
+    id: "7",
+    title: "Voyage au bout de la nuit",
+    author: "Louis-Ferdinand Céline",
+    cover: "/voyage-au-bout-de-la-nuit-book-cover-dark-journey.jpg",
+    summary:
+      "Ferdinand Bardamu traverse la Première Guerre mondiale, l'Afrique coloniale et l'Amérique. Un récit sombre et cynique sur la condition humaine.",
+    genres: ["Classique", "Guerre", "Roman"],
+    year: 1932,
+    rating: 4.1,
+    ratingsCount: 1567,
+  },
+  {
+    id: "8",
+    title: "L'Écume des jours",
+    author: "Boris Vian",
+    cover: "/l-.jpg",
+    summary:
+      "Colin, un jeune homme aisé et insouciant, tombe amoureux de Chloé. Mais un nénuphar pousse dans le poumon de celle-ci, et leur monde enchanté s'assombrit peu à peu.",
+    genres: ["Surréalisme", "Romance", "Poésie"],
+    year: 1947,
+    rating: 4.4,
+    ratingsCount: 1892,
+  },
+]
+
+export const mockRecommendations: Recommendation[] = [
+  {
+    id: "1",
+    book: mockBooks[0],
+    user: { id: "1", name: "Marie Dupont", avatar: "/woman-portrait-avatar.jpg" },
+    rating: 5,
+    comment:
+      "Un chef-d'œuvre absolu de Camus. La prose est d'une simplicité dévastatrice, et le personnage de Meursault nous confronte à nos propres hypocrisies sociales. À lire absolument !",
+    tags: ["Chef-d'œuvre", "Philosophie", "Indispensable"],
+    likesCount: 42,
+    commentsCount: 8,
+    isLiked: false,
+    isBookmarked: false,
+    createdAt: "2024-01-15T10:30:00Z",
+  },
+  {
+    id: "2",
+    book: mockBooks[1],
+    user: { id: "2", name: "Pierre Martin", avatar: "/man-portrait-avatar.jpg" },
+    rating: 5,
+    comment:
+      "Ce livre m'accompagne depuis l'enfance. Chaque relecture révèle de nouvelles couches de sagesse. \"On ne voit bien qu'avec le cœur\" - cette phrase résume toute une philosophie de vie.",
+    tags: ["Intemporel", "Poétique", "Sagesse"],
+    likesCount: 128,
+    commentsCount: 23,
+    isLiked: true,
+    isBookmarked: true,
+    createdAt: "2024-01-14T15:45:00Z",
+  },
+  {
+    id: "3",
+    book: mockBooks[2],
+    user: { id: "3", name: "Sophie Lambert", avatar: "/young-woman-avatar.png" },
+    rating: 4,
+    comment:
+      "Un roman puissant sur la lutte des classes. Zola nous plonge dans l'univers des mineurs avec une force narrative impressionnante. Les scènes de grève sont d'une intensité rare.",
+    tags: ["Social", "Puissant", "Historique"],
+    likesCount: 67,
+    commentsCount: 12,
+    isLiked: false,
+    isBookmarked: false,
+    createdAt: "2024-01-13T09:20:00Z",
+  },
+  {
+    id: "4",
+    book: mockBooks[4],
+    user: { id: "4", name: "Jean Moreau", avatar: "/man-mature-avatar.jpg" },
+    rating: 5,
+    comment:
+      "Victor Hugo à son meilleur. Une fresque monumentale qui traverse toute une époque. Les personnages sont inoubliables, de Valjean à Javert, de Fantine à Gavroche.",
+    tags: ["Épique", "Émouvant", "Chef-d'œuvre"],
+    likesCount: 89,
+    commentsCount: 15,
+    isLiked: false,
+    isBookmarked: true,
+    createdAt: "2024-01-12T14:00:00Z",
+  },
+]
+
+export const mockUserProfile: UserProfile = {
+  id: "1",
+  name: "Marie Dupont",
+  email: "marie@example.com",
+  avatar: "/professional-woman-portrait.png",
+  bio: "Passionnée de littérature française et de philosophie. Je partage mes découvertes et mes coups de cœur avec cette merveilleuse communauté.",
+  location: "Paris, France",
+  website: "marielectures.fr",
+  joinedAt: "2023-06-15T00:00:00Z",
+  followersCount: 1247,
+  followingCount: 892,
+  recommendationsCount: 156,
+  isFollowing: false,
+  recommendations: mockRecommendations.filter((r) => r.user.id === "1"),
+}
+
+export const mockFeedActivities: FeedActivity[] = [
+  {
+    id: "1",
+    type: "recommendation",
+    user: { id: "1", name: "Marie Dupont", avatar: "/woman-portrait-avatar.jpg" },
+    recommendation: mockRecommendations[0],
+    createdAt: "2024-01-15T10:30:00Z",
+  },
+  {
+    id: "2",
+    type: "like",
+    user: { id: "2", name: "Pierre Martin", avatar: "/man-portrait-avatar.jpg" },
+    target: { type: "recommendation", id: "1", title: "L'Étranger" },
+    createdAt: "2024-01-15T11:00:00Z",
+  },
+  {
+    id: "3",
+    type: "recommendation",
+    user: { id: "2", name: "Pierre Martin", avatar: "/man-portrait-avatar.jpg" },
+    recommendation: mockRecommendations[1],
+    createdAt: "2024-01-14T15:45:00Z",
+  },
+  {
+    id: "4",
+    type: "follow",
+    user: { id: "3", name: "Sophie Lambert", avatar: "/young-woman-avatar.png" },
+    target: { type: "user", id: "1", name: "Marie Dupont" },
+    createdAt: "2024-01-14T12:30:00Z",
+  },
+  {
+    id: "5",
+    type: "comment",
+    user: { id: "4", name: "Jean Moreau", avatar: "/man-mature-avatar.jpg" },
+    target: { type: "recommendation", id: "2", title: "Le Petit Prince" },
+    createdAt: "2024-01-14T10:15:00Z",
+  },
+  {
+    id: "6",
+    type: "recommendation",
+    user: { id: "3", name: "Sophie Lambert", avatar: "/young-woman-avatar.png" },
+    recommendation: mockRecommendations[2],
+    createdAt: "2024-01-13T09:20:00Z",
+  },
+]
+
+export const genres = [
+  "Tous",
+  "Classique",
+  "Romance",
+  "Science-Fiction",
+  "Fantasy",
+  "Policier",
+  "Thriller",
+  "Historique",
+  "Philosophie",
+  "Biographie",
+  "Jeunesse",
+  "Poésie",
+  "Essai",
+]
